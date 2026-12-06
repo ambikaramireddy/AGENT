@@ -15,7 +15,7 @@ def _key(name: str) -> str:
 
 
 GROQ_API_KEY = _key("GROQ_API_KEY")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 TAVILY_API_KEY = _key("TAVILY_API_KEY")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 
