@@ -1,111 +1,314 @@
----
-title: AgentX
-emoji: 🤖
-colorFrom: blue
-colorTo: indigo
-sdk: streamlit
-sdk_version: 1.40.0
-app_file: app.py
-pinned: false
----
+# 🤖 AgentX – Agentic AI Multi-Tool Assistant
 
-# AgentX – Agentic AI Multi-Tool Assistant
+<p align="center">
+  <b>An intelligent AI assistant that understands user queries and automatically selects the right tool to perform the task.</b>
+</p>
 
-One chat interface, four tools, and a **LangGraph agent that decides which tool to use**:
+<p align="center">
+  <a href="https://huggingface.co/spaces/ambika6/ds_MENTOR">
+    <img src="https://img.shields.io/badge/Live%20Demo-Hugging%20Face-yellow?logo=huggingface" alt="Live Demo"/>
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.10+-blue?logo=python" alt="Python"/>
+  <img src="https://img.shields.io/badge/Framework-LangChain-green" alt="LangChain"/>
+  <img src="https://img.shields.io/badge/Agent-Orchestration-blueviolet" alt="Agent Orchestration"/>
+  <img src="https://img.shields.io/badge/LLM-Groq-orange" alt="Groq"/>
+</p>
 
-| You ask | Tool |
+## 🚀 Live Demo
+
+**Try AgentX here:**
+
+👉 https://huggingface.co/spaces/ambika6/ds_MENTOR
+
+## 📌 Overview
+
+AgentX is an Agentic AI-powered multi-tool assistant designed to perform different tasks through a unified conversational interface.
+
+Instead of relying on a single AI response, AgentX identifies the user's intent, selects the appropriate specialized tool, executes the operation, and returns a relevant response.
+
+The application integrates Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), mathematical computation, conversation summarization, and web research into one intelligent assistant.
+
+## ✨ Key Features
+
+### 1. 📄 PDF Question Answering (RAG)
+
+- Supports predefined PDF documents and user-uploaded PDF files.
+- Allows uploading multiple PDF documents through the interface.
+- Extracts text and splits it into manageable chunks.
+- Generates semantic embeddings using Hugging Face.
+- Stores document embeddings in ChromaDB.
+- Retrieves relevant document sections using semantic search.
+- Generates context-aware answers using Groq LLM.
+- Displays document references and page information.
+
+### 2. 📝 Long Conversation Summarization
+
+- Accepts lengthy conversations and chat histories.
+- Supports file-based and pasted-text summarization.
+- Extracts important information and key discussion points.
+- Identifies decisions and action items.
+- Produces concise, structured summaries.
+
+### 3. 🧮 Mathematical Calculation Agent
+
+- Performs arithmetic operations.
+- Calculates percentages, averages, and discounts.
+- Handles mathematical expressions.
+- Supports algebraic calculations where implemented.
+- Uses Python-based calculation logic for reliable results.
+- Validates mathematical expressions to avoid unsafe execution.
+
+### 4. 🌐 Web Research Agent
+
+- Searches the internet using Tavily API.
+- Retrieves relevant information from multiple webpages.
+- Summarizes search results.
+- Supports comparison of information from different sources.
+- Provides source references and clickable URLs.
+
+## 🧠 How It Works
+
+AgentX uses an intelligent agent-routing workflow to identify the appropriate tool for each user request.
+
+1. The user submits a query through the Streamlit interface.
+2. The request is sent to the FastAPI backend.
+3. The agent analyzes the user's intent.
+4. The router selects the appropriate specialized tool.
+5. The selected tool performs the requested operation.
+6. The result is returned and formatted into a response.
+7. The final answer and available sources are displayed in the interface.
+
+### Architecture
+
+```text
+                 USER
+                   |
+                   v
+          STREAMLIT FRONTEND
+                   |
+                   v
+            FASTAPI BACKEND
+                   |
+                   v
+          AGENT ROUTER / LLM
+                   |
+          Intent Identification
+                   |
+       +-----------+-----------+
+       |           |           |
+       v           v           v
+    PDF RAG    SUMMARIZER   CALCULATOR
+       |           |           |
+       |           |           |
+       |           |           |
+       +-----------+-----------+
+                   |
+                   v
+             WEB RESEARCH
+                   |
+                   v
+             TOOL RESULTS
+                   |
+                   v
+            FINAL RESPONSE
+```
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
 |---|---|
-| "Explain machine learning from my uploaded PDF." | 📄 PDF RAG (ChromaDB + Hugging Face embeddings + Groq) |
-| "Summarize this lengthy conversation." | 📝 Summarizer (short / medium / detailed, decisions, action items) |
-| "Calculate 18% of 25,000." | 🧮 Calculator (safe AST evaluator + SymPy for equations) |
-| "Research the latest Agentic AI developments." | 🌐 Web Research (Tavily + cited sources) |
-| "Hi, what can you do?" | 💬 General |
+| Programming Language | Python |
+| Frontend | Streamlit |
+| Backend | FastAPI |
+| Agent Framework | LangGraph |
+| LLM Integration | LangChain |
+| Language Model API | Groq |
+| Embeddings | Hugging Face |
+| Vector Database | ChromaDB |
+| RAG Pipeline | LangChain |
+| PDF Processing | PyMuPDF |
+| Web Search | Tavily API |
+| Environment Management | Python-dotenv |
 
-```
-Streamlit (app.py) → FastAPI (main.py) → LangGraph (agents/graph.py)
-        router ─┬─ pdf_rag ──┐
-                ├─ summarizer┤
-                ├─ calculator┼→ finalize → response (+ sources)
-                ├─ web_search┤
-                └─ general ──┘
+## 📂 Project Structure
+
+```text
+AgentX/
+│
+├── app.py
+├── main.py
+├── config.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+│
+├── agents/
+│   ├── graph.py
+│   ├── router.py
+│   └── state.py
+│
+├── tools/
+│   ├── pdf_rag.py
+│   ├── summarizer.py
+│   ├── calculator.py
+│   └── web_search.py
+│
+├── src/
+│   ├── pdf_loader.py
+│   ├── chunking.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   ├── retrieval.py
+│   └── ingestion.py
+│
+├── services/
+│   ├── llm_service.py
+│   └── agent_service.py
+│
+├── utils/
+│   └── prompts.py
+│
+├── data/
+│   ├── preloaded_pdfs/
+│   └── chroma_db/
+│
+├── sample_data/
+│
+├── scripts/
+│
+└── tests/
 ```
 
-## Quick start
+## 📄 Document Management
+
+AgentX supports two PDF ingestion methods:
+
+**Preloaded Documents**
+- Predefined PDF documents are included in the project.
+- Documents are processed and indexed for retrieval.
+- Users can ask questions without uploading those documents again.
+
+**User-Uploaded Documents**
+- Users can upload their own PDF files through the Streamlit interface.
+- Uploaded documents are processed dynamically.
+- Relevant document chunks are retrieved when users ask questions.
+
+Both document sources are available through the RAG retrieval workflow.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd AgentX
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# add your keys (free tiers): https://console.groq.com  and  https://tavily.com
-cp .env.example .env   # local only; set GROQ_API_KEY and TAVILY_API_KEY inside it
+### 4. Configure Environment Variables
 
-# terminal 1 – backend (auto-indexes data/preloaded_pdfs/ on startup)
-uvicorn main:app --reload --port 8000
+Create a `.env` file in the project root.
 
-# terminal 2 – frontend
+```env
+GROQ_API_KEY=your_groq_api_key
+TAVILY_API_KEY=your_tavily_api_key
+```
+
+API keys:
+
+- Groq: https://console.groq.com/keys
+- Tavily: https://app.tavily.com/
+
+**Important:** Never commit your actual `.env` file or API keys to GitHub.
+
+### 5. Run the Application
+
+```bash
 streamlit run app.py
 ```
 
-The first run downloads the embedding model (~90 MB) once.
+The Streamlit interface starts the local FastAPI backend when configured for local execution.
 
-## Sample data (works with any topic)
+Open the local URL displayed in your terminal.
 
-* `data/preloaded_pdfs/` – 2 PDFs indexed automatically (Machine Learning, Agentic AI & RAG).
-* `sample_data/documents_to_upload/` – 5 PDFs on unrelated topics to try the **uploader**:
-  leave policy, renewable energy, personal finance, nutrition, Python best practices.
-* `sample_data/conversations/` – 2 `.txt` chats for the summarizer
-  (use the sidebar "Summarize a text file" button, or paste the text in the chat).
-* Want your own? Drop any PDF into `data/preloaded_pdfs/` (then restart or `POST /ingest/preloaded`),
-  or upload it in the sidebar. Regenerate samples: `python scripts/generate_sample_data.py`.
+## 💡 Example Queries
 
-### Try these
-
-| Upload | Ask |
+| Task | Example Query |
 |---|---|
-| `employee_leave_policy.pdf` | "How many days of paternity leave do I get?" |
-| `personal_finance_basics.pdf` | "What is the 50/30/20 rule?" |
-| `renewable_energy_brief.pdf` | "What are the main limitations of solar power?" |
-| *(preloaded)* | "What is the difference between overfitting and underfitting?" |
-| – | "Calculate 18% of 25,000" · "Solve 2x + 3 = 11" · "Average of 12, 18, 25, 40" |
-| – | "Research the latest Agentic AI developments" |
+| PDF RAG | Explain the difference between overfitting and underfitting from my documents. |
+| PDF RAG | What are the main concepts discussed in my uploaded PDF? |
+| Summarization | Summarize this conversation and identify the action items. |
+| Calculator | Calculate 18% of 25,000. |
+| Calculator | Solve 2x + 3 = 11. |
+| Web Research | Research the latest developments in Agentic AI. |
+| Web Research | Compare RAG and fine-tuning using multiple sources. |
 
-## Engineering considerations implemented
+## 🔐 Security and Reliability
 
-* **Metadata**: every chunk carries `source`, `source_type` (preloaded/uploaded), `session_id`, `page`, `file_hash`.
-* **Duplicate detection**: SHA-256 of the file; re-uploads are skipped.
-* **Session isolation**: retrieval filter = preloaded docs OR this session's uploads.
-* **Conversation memory**: last 6 turns per session (`services/agent_service.py`).
-* **Error handling**: invalid/encrypted/scanned PDFs, API failures, unsupported maths; a failing tool never crashes the graph; the router falls back to keyword rules if the LLM is down.
-* **Citations**: PDF answers cite `[n]` with file + page; web answers list URLs.
-* **Safe maths**: no `eval`; AST whitelist, exponent/factorial caps, strict SymPy whitelist.
-* **Limits**: upload size (`MAX_UPLOAD_MB`), page cap, query length; long summaries use map-reduce.
+- API keys are managed through environment variables and deployment secrets.
+- Mathematical expressions are validated before calculation.
+- Document metadata helps distinguish preloaded and user-uploaded files.
+- Session identifiers are used to separate user-uploaded document collections.
+- Invalid and unsupported files are handled with error messages.
 
-## API
+## 🌍 Deployment
 
-`GET /health` · `POST /chat {query, session_id}` · `POST /upload` (multipart: file, session_id) ·
-`GET /documents?session_id=` · `POST /ingest/preloaded` · `DELETE /session/{id}` – docs at `http://localhost:8000/docs`.
+The application is deployed using **Hugging Face Spaces**.
 
-## Tests
+**Live Application:** https://huggingface.co/spaces/ambika6/ds_MENTOR
 
-```bash
-pytest -q        # calculator safety, PDF loading/chunking, router fallback
-```
+Users can access the application through their browser without installing the project locally.
 
-## Layout
+## 🎯 Project Objectives
 
-See the repository tree in the project brief – `agents/` (graph, router, state), `tools/` (4 tools),
-`src/` (RAG pipeline), `services/` (LLM + agent service), `utils/prompts.py`, `data/`.
+- Build an intelligent multi-tool AI assistant.
+- Implement document-based question answering using RAG.
+- Integrate multiple specialized tools into one agent workflow.
+- Automate conversation summarization and information retrieval.
+- Combine LLM reasoning with deterministic mathematical execution.
+- Provide web-based research with source references.
 
-## Deploy on Hugging Face Spaces (no Docker)
+## 🔮 Future Enhancements
 
-1. Create a new Space -> SDK: **Streamlit**, hardware: CPU basic.
-2. Upload every file in this folder (keep `app.py` at the root and include `data/preloaded_pdfs/`).
-   **Do not upload `.env`.**
-3. Space **Settings -> Variables and secrets**: add secrets `GROQ_API_KEY` and `TAVILY_API_KEY`.
-4. The Space installs `requirements.txt` and runs `app.py`; the app starts the FastAPI backend
-   itself in a background thread, so nothing else is needed.
+- Support additional document formats and advanced document parsing.
+- Improve multi-step agent planning and tool coordination.
+- Add persistent conversation history.
+- Introduce multi-agent collaboration.
+- Improve streaming responses and retrieval performance.
+- Add advanced document comparison and knowledge extraction.
 
-Notes: Space storage is ephemeral, so uploads and the vector DB reset on restart; preloaded PDFs are
-re-indexed automatically. Locally you can still run `uvicorn main:app` + `streamlit run app.py`
-separately, or just `streamlit run app.py`.
+## 👩‍💻 Author
+
+**Ambika Ramireddy**
+
+- GitHub: https://github.com/ambikaramireddy
+- LinkedIn: https://linkedin.com/in/ambika7685
+
+---
+
+<p align="center">
+  <b>AgentX – One Assistant. Multiple Intelligent Tools.</b>
+</p>
