@@ -1,0 +1,15 @@
+Customer Support Chat Log - Ticket #48213
+
+[09:02] Customer (Ananya): Hi, I ordered a laptop on the 3rd and it was supposed to arrive by the 8th. Today is the 12th and the tracking page still says 'In transit'. Order number is AT-77310.
+[09:03] Agent (Rohit): Hello Ananya, I'm sorry about the delay. Let me look up order AT-77310. One moment please.
+[09:05] Agent (Rohit): I can see the package left our warehouse on the 4th and reached the regional hub on the 6th, but there has been no scan since. That's unusual. I'll open an investigation with the courier.
+[09:06] Customer (Ananya): This is the second time something like this has happened with your company. I need this laptop for work. Can you just send a new one?
+[09:08] Agent (Rohit): I understand how important this is. Replacing the order requires confirmation from the courier that the package is lost, which normally takes 48 hours. However, I can offer you two options: wait for the investigation result, or I can cancel this order for a full refund right now and you can place a new order with express shipping at no charge.
+[09:10] Customer (Ananya): What is the price of the same laptop now? And does express arrive quickly?
+[09:11] Agent (Rohit): The same model is currently priced at 62,990 rupees, which is 3,000 less than your original price of 65,990, so you would also save a bit. Express shipping takes 2 business days.
+[09:13] Customer (Ananya): Okay. I would rather not wait. Please cancel and refund. I will place a new order myself.
+[09:14] Agent (Rohit): Done. I have initiated the refund of 65,990 rupees to your original payment method (credit card ending 4417). Refunds usually appear in 5 to 7 business days. I'm also adding a 500 rupee discount code, APOLOGY500, valid for 30 days, for the inconvenience.
+[09:15] Customer (Ananya): Thank you. Will I get an email confirmation for the refund?
+[09:15] Agent (Rohit): Yes, you will receive an email within 30 minutes. If the refund does not show up in 7 business days, reply to that email with ticket number 48213 and we will escalate it to our finance team.
+[09:16] Customer (Ananya): Great, thanks for the help.
+[09:16] Agent (Rohit): You're welcome Ananya. I'll also escalate the courier issue to our logistics team so that the lost package is traced. Have a great day!

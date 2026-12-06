@@ -1,0 +1,36 @@
+Product Sync - Mobile App Launch - Tuesday 10:00 AM
+Attendees: Priya (Product Manager), Rahul (Engineering Lead), Sneha (Design), Arjun (QA), Meera (Marketing)
+
+Priya: Thanks everyone for joining. The goal today is to confirm the launch date for version 2.0 of the mobile app and make sure nothing is blocking us. Rahul, where are we on development?
+
+Rahul: Core features are done. The new onboarding flow and the offline mode are merged. What is left is the payment integration with the new gateway. The vendor sandbox has been flaky, so I would estimate five more working days, but I cannot promise that if the sandbox keeps failing.
+
+Priya: Okay. Is there a fallback if the vendor sandbox stays unreliable?
+
+Rahul: We can ship with the old gateway and switch over in a 2.1 patch. It is not ideal because users would see a different checkout screen later, but it keeps the date safe.
+
+Sneha: From the design side, the final screens for onboarding are approved. I still need to deliver the dark mode icons and the updated app store screenshots. I can finish both by this Friday.
+
+Arjun: QA is about 70 percent through the regression suite. I found 14 bugs so far, 3 of them critical, all related to offline sync. Rahul's team has already fixed two of the critical ones. I need a stable build by next Monday to complete a full test cycle, which takes about four days.
+
+Priya: Understood. So, if the stable build arrives Monday the 16th, QA finishes on the 20th. That would allow a release on the 23rd. Meera, does that work for marketing?
+
+Meera: The 23rd is workable, but the press embargo emails need to go out a week earlier, so I need confirmation of the date by this Thursday. Also, the budget for paid ads was cut by 15 percent last week, so we will focus on organic social and the email list, plus the two influencer partnerships that are already signed.
+
+Priya: Let us decide. We target the 23rd. If the payment sandbox is not stable by Wednesday the 11th, we ship with the old gateway and do the switch in 2.1. Rahul, you make that call on the 11th and tell me the same day.
+
+Rahul: Agreed. I will also add automated tests for the offline sync module so we do not regress.
+
+Arjun: Great. One more thing, we have no tests on older Android versions. We only tested Android 12 and above. Our analytics say around 9 percent of users are on Android 10 and 11.
+
+Priya: That is a risk. Arjun, please test at least on one Android 10 and one Android 11 device this week. If you need devices, ask Meera, I think marketing has some.
+
+Meera: Yes, we have two spare phones, I will send them to Arjun tomorrow.
+
+Priya: Perfect. To summarize: launch target is the 23rd, decision on payment gateway on the 11th, Sneha delivers assets Friday, Meera needs date confirmation Thursday for the press emails, and Arjun gets the stable build on the 16th. Any open questions?
+
+Sneha: Just one. Should the app store description mention offline mode as a headline feature?
+
+Priya: Yes, it is our biggest selling point. Meera and Sneha, please align on the copy and send it to me for approval by Friday.
+
+Priya: Good. Thanks all, we will meet again on Friday for a quick check-in.
